@@ -1,13 +1,24 @@
+# set variables
 IMAGE_ubuntu_2204   = "bento/ubuntu-22.04"
 IMAGE_Debian_12     = "bento/debian-12"
 
+# Create vm
 Vagrant.configure("2") do |config|
+  # select image
   config.vm.box = IMAGE_Debian_12
+  # HostName of Vm (name of vm in OS)
   config.vm.hostname = "test"
+
+  # Use virtualbox for infrastructure
   config.vm.provider "virtualbox" do |my_vm|
+    # VM name (name of vm in virtualbox)
     my_vm.name = "my_vm"
+    # VM RAM in MB
     my_vm.memory = 1024
+    # VM vCPU
     my_vm.cpus = 1
   end
-  #config.vm.provision :shell, path: "bootstrap.sh"
+
+  # run commands after setup - now is comment!
+  # config.vm.provision :shell, path: "bootstrap.sh"
 end
